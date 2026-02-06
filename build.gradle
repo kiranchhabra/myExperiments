@@ -1,0 +1,30 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.recommendation'
+version = '1.0.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    // Use local Gradle JARs only — no network needed
+}
+
+dependencies {
+    testImplementation files('/opt/gradle-8.14.3/lib/junit-4.13.2.jar')
+    testImplementation files('/opt/gradle-8.14.3/lib/plugins/opentest4j-1.3.0.jar')
+    testImplementation files('/opt/gradle-8.14.3/lib/hamcrest-core-1.3.jar')
+}
+
+application {
+    mainClass = 'com.recommendation.scoring.Demo'
+}
+
+test {
+    // Use JUnit 4 runner
+}
